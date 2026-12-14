@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформленные отчеты | МДК 06.02 и МДК 06.03</title>
+
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-blue-soft: #eff6ff;
+            --accent-teal: #0d9488;
+            --accent-teal-soft: #f0fdfa;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --radius-lg: 14px;
+            --radius-md: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 32px 0;
+            margin-bottom: 28px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .badge-semester {
+            display: inline-block;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-blue);
+            background: var(--accent-blue-soft);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 600px;
+        }
+
+        .student-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-family: Arial, sans-serif;
+        }
+
+        .student-card strong {
+            color: var(--text-primary);
+            display: block;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        /* Панель фильтров и поиска */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            background: #eef2f6;
+            padding: 5px;
+            border-radius: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .count-pill {
+            font-size: 12px;
+            background: #e2e8f0;
+            color: var(--text-primary);
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        .tab-btn.active .count-pill {
+            background: var(--accent-blue-soft);
+            color: var(--accent-blue);
+        }
+
+        .search-box {
+            position: relative;
+            width: 260px;
+            max-width: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 12px 9px 34px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 14px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            font-size: 15px;
+        }
+
+        /* Сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding-bottom: 48px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        .tag {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .tag-0602 {
+            background: var(--accent-blue-soft);
+            color: var(--accent-blue);
+        }
+
+        .tag-0603 {
+            background: var(--accent-teal-soft);
+            color: var(--accent-teal);
+        }
+
+        .doc-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #dbeafe;
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            flex-grow: 1;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: #ffffff;
+            border: 1px solid var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            background: #1e293b;
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-main);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Модальное окно */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-window {
+            background: var(--bg-main);
+            width: 100%;
+            max-width: 940px;
+            max-height: 92vh;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-toolbar {
+            background: var(--bg-card);
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .download-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: var(--accent-blue-soft);
+        }
+
+        .download-link:hover {
+            background: #dbeafe;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 26px;
+            line-height: 1;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            background: #e9eef5;
+        }
+
+        /* Область рендера DOCX */
+        .preview-container {
+            min-height: 300px;
+        }
+
+        .preview-container .docx-wrapper {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .preview-container .docx-wrapper > section.docx {
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+            margin: 0 auto;
+            background: #ffffff;
+        }
+
+        .preview-status {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .preview-status.error {
+            color: #b91c1c;
+        }
+
+        .preview-status small {
+            display: block;
+            margin-top: 6px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .modal-body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="header-info">
+                    <span class="badge-semester">Портфолио • 1 полугодие</span>
+                    <h1>Архив оформленных отчетов</h1>
+                    <p class="subtitle">
+                        Сборник практических и лабораторных работ
+                        по дисциплинам:
+                        Инженерная поддержка сопровождения, Устройства и функционирование ИС.
+                    </p>
+                </div>
+
+                <div class="student-card">
+                    <strong>Студентки: Митрофанова Е.Н., Султанова К.А., Кнауб К.Е.</strong>
+                    Группа: ИС 23-01 • Преподаватель: Звягинцев В.Н.
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Панель фильтров и поиска -->
+        <div class="controls">
+            <div class="tabs">
+                <button class="tab-btn active" data-filter="all">
+                    Все отчеты <span class="count-pill">16</span>
+                </button>
+                <button class="tab-btn" data-filter="06.02">
+                    МДК 06.02 <span class="count-pill">12</span>
+                </button>
+                <button class="tab-btn" data-filter="06.03">
+                    МДК 06.03 <span class="count-pill">4</span>
+                </button>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Поиск по названию...">
+            </div>
+        </div>
+
+        <!-- Сетка карточек -->
+        <div class="grid" id="grid"></div>
+
+    </main>
+
+    <!-- Модальное окно просмотра -->
+    <div class="modal-backdrop" id="modal">
+        <div class="modal-window">
+            <div class="modal-toolbar">
+                <span class="modal-title" id="modalTitle"></span>
+                <div class="modal-actions">
+                    <a class="download-link" id="downloadLink" href="#" download>Скачать</a>
+                    <button class="close-btn" id="closeBtn" title="Закрыть">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="preview-container" id="preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Библиотеки для рендера DOCX -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.4/dist/docx-preview.min.js"></script>
+
+    <script>
+        const files = [
+            // МДК 06.02
+            { id: 1, subject: "06.02", title: "Отчет по сборке Сергея Стрельца", description: "Анализ и работа с программой «Стрелец».", file: "docx/mdk_06_02/отчетСтрелец.docx" },
+            { id: 2, subject: "06.02", title: "Практическая работа № 1", description: "Выполнение заданий практ. работы № 1.", file: "docx/mdk_06_02/ПР1.docx" },
+            { id: 3, subject: "06.02", title: "Практическая работа № 2", description: "Выполнение заданий практ. работы № 2.", file: "docx/mdk_06_02/ПР2.docx" },
+            { id: 4, subject: "06.02", title: "Практическая работа № 3", description: "Выполнение заданий практ. работы № 3.", file: "docx/mdk_06_02/ПР3.docx" },
+            { id: 5, subject: "06.02", title: "Практическая работа № 4", description: "Выполнение заданий практ. работы № 4.", file: "docx/mdk_06_02/ПР4.docx" },
+            { id: 6, subject: "06.02", title: "Практическая работа № 5", description: "Выполнение заданий практ. работы № 5.", file: "docx/mdk_06_02/ПР5.docx" },
+            { id: 7, subject: "06.02", title: "Практическая работа № 6-7", description: "Выполнение заданий практ. работ № 6-7.", file: "docx/mdk_06_02/ПР6-7.docx" },
+            { id: 8, subject: "06.02", title: "Практическая работа № 8-9", description: "Выполнение заданий практ. работ № 8-9.", file: "docx/mdk_06_02/ПР8-9.docx" },
+            { id: 9, subject: "06.02", title: "Практическая работа № 10", description: "Выполнение заданий практ. работы № 10.", file: "docx/mdk_06_02/ПР10.docx" },
+            { id: 10, subject: "06.02", title: "Практическая работа № 11", description: "Выполнение заданий практ. работы № 11.", file: "docx/mdk_06_02/ПР11.docx" },
+            { id: 11, subject: "06.02", title: "Работа с MySQL (резервное копирование)", description: "Практическая работа по резервному копированию БД MySQL.", file: "docx/mdk_06_02/РезКопMySQL.docx" },
+            { id: 12, subject: "06.02", title: "Реинжиниринг", description: "Отчет по теме реинжиниринга бизнес-процессов.", file: "docx/mdk_06_02/Реинжиниринг.docx" },
+
+            // МДК 06.03
+            { id: 13, subject: "06.03", title: "АИС обеспечение", description: "Лабораторная работа по АИС обеспечению.", file: "docx/mdk_06_03/АИСобесп.docx" },
+            { id: 14, subject: "06.03", title: "Бухгалтерский учет", description: "Лабораторная работа по бухгалтерскому учету.", file: "docx/mdk_06_03/БухУчет.docx" },
+            { id: 15, subject: "06.03", title: "Конфигурация компьютеров", description: "Лабораторная работа по конфигурации компьютеров.", file: "docx/mdk_06_03/КонфигКомпов.docx" },
+            { id: 16, subject: "06.03", title: "Основное сетевое оборудование", description: "Лабораторная работа по сетевому оборудованию.", file: "docx/mdk_06_03/ОснСетОборуд.docx" }
+        ];
+
+        const grid = document.getElementById('grid');
+        const tabs = document.querySelectorAll('.tab-btn');
+        const searchInput = document.getElementById('searchInput');
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modalTitle');
+        const downloadLink = document.getElementById('downloadLink');
+        const closeBtn = document.getElementById('closeBtn');
+        const preview = document.getElementById('preview');
+
+        let filter = 'all';
+        let reqId = 0;
+
+        function render() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            const list = files.filter(f => {
+                const matchesTab = filter === 'all' || f.subject === filter;
+                const matchesSearch =
+                    f.title.toLowerCase().includes(query) ||
+                    f.description.toLowerCase().includes(query);
+                return matchesTab && matchesSearch;
+            });
+
+            if (!list.length) {
+                grid.innerHTML = '<div class="empty-state">По вашему запросу ничего не найдено</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map(f => {
+                const fileName = f.file.split('/').pop();
+                return `
+                    <div class="card">
+                        <div>
+                            <div class="card-header">
+                                <span class="tag tag-${f.subject === '06.02' ? '0602' : '0603'}">
+                                    МДК ${f.subject}
+                                </span>
+                                <span class="doc-badge">DOCX</span>
+                            </div>
+                            <h3>${f.title}</h3>
+                            <p class="card-desc">${f.description}</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="openFile(${f.id})">
+                                Просмотр
+                            </button>
+                            <a class="btn btn-primary" href="${encodeURI(f.file)}" download="${fileName}">
+                                Скачать .docx
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function openFile(id) {
+            const item = files.find(f => f.id === id);
+            if (!item) return;
+
+            const currentReq = ++reqId;
+            const fileName = item.file.split('/').pop();
+
+            modalTitle.textContent = fileName;
+            downloadLink.href = encodeURI(item.file);
+            downloadLink.download = fileName;
+
+            preview.innerHTML = '<div class="preview-status">Загрузка документа…</div>';
+            modal.classList.add('open');
+
+            try {
+                if (typeof docx === 'undefined' || typeof JSZip === 'undefined') {
+                    throw new Error('Библиотеки предпросмотра не загрузились (проверьте интернет).');
+                }
+
+                const res = await fetch(encodeURI(item.file));
+                if (!res.ok) throw new Error(`Файл не найден (код ${res.status})`);
+
+                const blob = await res.blob();
+                if (currentReq !== reqId) return;
+
+                preview.innerHTML = '';
+
+                await docx.renderAsync(blob, preview, null, {
+                    className: 'docx',
+                    inWrapper: true,
+                    breakPages: true,
+                    renderHeaders: true,
+                    renderFooters: true,
+                    ignoreWidth: false,
+                    ignoreHeight: false,
+                    experimental: true
+                });
+            } catch (err) {
+                if (currentReq !== reqId) return;
+
+                preview.innerHTML = `
+                    <div class="preview-status error">
+                        Не удалось открыть документ.
+                        <small>${err.message}</small>
+                    </div>
+                `;
+            }
+        }
+
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                filter = btn.dataset.filter;
+                render();
+            });
+        });
+
+        searchInput.addEventListener('input', render);
+
+        closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+
+        modal.addEventListener('click', e => {
+            if (e.target === modal) modal.classList.remove('open');
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') modal.classList.remove('open');
+        });
+
+        render();
+    </script>
+</body>
+</html>
